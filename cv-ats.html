@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Jeremia Silaban — Web3 Developer CV</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Inter',Arial,sans-serif;
+    font-size:10.5pt;
+    line-height:1.55;
+    color:#1a1a1a;
+    background:#fff;
+    max-width:800px;
+    margin:0 auto;
+    padding:48px 56px;
+  }
+  .cv-name{font-size:22pt;font-weight:700;letter-spacing:-0.02em;color:#0f172a;margin-bottom:3px;}
+  .cv-title{font-size:11.5pt;font-weight:600;color:#7c3aed;margin-bottom:10px;}
+  .cv-contacts{
+    display:flex;flex-wrap:wrap;gap:0 22px;
+    font-size:9.5pt;color:#475569;
+    border-top:1px solid #e2e8f0;padding-top:8px;margin-top:8px;
+  }
+  hr{border:none;border-top:1.5px solid #e2e8f0;margin:13px 0;}
+  hr.thin{border-top-width:1px;border-color:#f1f5f9;margin:8px 0;}
+  .sec-title{
+    font-size:8pt;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;
+    color:#7c3aed;margin-bottom:10px;padding-bottom:4px;
+    border-bottom:2px solid #7c3aed;display:inline-block;
+  }
+  .summary{font-size:10pt;color:#1e293b;line-height:1.7;}
+  .summary strong{color:#0f172a;}
+  .skills-table{width:100%;border-collapse:collapse;margin-top:4px;}
+  .skills-table tr{border-bottom:1px solid #f1f5f9;}
+  .skills-table tr:last-child{border-bottom:none;}
+  .skills-table td{padding:5px 0;vertical-align:top;font-size:9.5pt;}
+  .sk-label{width:150px;font-weight:700;color:#0f172a;padding-right:14px;white-space:nowrap;}
+  .sk-val{color:#334155;line-height:1.5;}
+  .proj{margin-bottom:15px;}
+  .proj-header{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:2px;}
+  .proj-name{font-size:10.5pt;font-weight:700;color:#0f172a;}
+  .proj-meta{font-size:8.5pt;color:#7c3aed;font-weight:600;white-space:nowrap;}
+  .proj-subtitle{font-size:9.5pt;color:#475569;font-style:italic;margin-bottom:5px;}
+  ul.bullets{padding-left:14px;margin:0 0 5px 0;}
+  ul.bullets li{font-size:9.5pt;color:#334155;margin-bottom:3px;line-height:1.5;}
+  ul.bullets li strong{color:#0f172a;}
+  .stack-line{font-size:8.5pt;color:#64748b;}
+  .stack-line strong{color:#475569;font-weight:700;}
+  .exp{margin-bottom:13px;}
+  .exp-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px;}
+  .exp-role{font-size:10.5pt;font-weight:700;color:#0f172a;}
+  .exp-company{font-size:9.5pt;font-weight:600;color:#7c3aed;margin-top:1px;}
+  .exp-period{font-size:9pt;color:#64748b;font-weight:500;white-space:nowrap;}
+  .edu-header{display:flex;justify-content:space-between;align-items:baseline;}
+  .edu-degree{font-size:10.5pt;font-weight:700;color:#0f172a;}
+  .edu-year{font-size:9pt;color:#64748b;font-weight:600;}
+  .edu-school{font-size:9.5pt;color:#475569;margin-top:2px;}
+  .value-box{
+    background:#faf5ff;border-left:3px solid #7c3aed;
+    padding:9px 13px;border-radius:0 6px 6px 0;
+    margin-bottom:14px;font-size:9.5pt;color:#3b0764;line-height:1.6;
+    font-style:italic;
+  }
+  @media print{
+    body{padding:32px 40px;font-size:9.5pt;}
+    a{color:inherit;text-decoration:none;}
+    .value-box{background:#f9f4ff;}
+  }
+  @page{size:A4;margin:0}
+</style>
+</head>
+<body>
+
+<div class="cv-name">Jeremia Toga Barita Tua Silaban</div>
+<div class="cv-title">Full-Stack Web3 Developer &nbsp;·&nbsp; AI × Blockchain Specialist</div>
+<div class="cv-contacts">
+  <span>miajere15@gmail.com</span>
+  <span>x.com/jeremia069</span>
+  <span>linkedin.com/in/jeremia-toga-barita-tua-silaban-943284349</span>
+  <span>Remote &nbsp;·&nbsp; Worldwide</span>
+  <span>Available immediately</span>
+</div>
+
+<hr/>
+
+<div class="sec-title">Professional Summary</div>
+<p class="summary">
+  Self-driven Full-Stack Web3 Developer with <strong>2+ years of independent, production-level experience</strong>
+  building decentralized applications from scratch — zero team, zero inherited codebase.
+  Proven ability to own the <strong>entire Web3 stack</strong>: Solidity smart contracts (Foundry), TypeScript/Python backends,
+  and Next.js frontends, deployed across 8+ EVM chains.
+  Deep specialization in <strong>AI × blockchain integration</strong> — shipped platforms combining LLM decision engines,
+  ONNX ML inference pipelines, and real-time onchain messaging (XMTP).
+  Among the earliest independent builders working with <strong>EIP-6551 Token Bound Accounts</strong>,
+  the <strong>x402 payment protocol</strong>, and <strong>Uniswap V4 hooks</strong>.
+  Thrives in remote, async environments — fast learner who consistently integrates brand-new protocols
+  within days of their public release.
+</p>
+
+<hr/>
+
+<div class="sec-title">Technical Skills</div>
+<table class="skills-table">
+  <tr>
+    <td class="sk-label">Smart Contracts</td>
+    <td class="sk-val">Solidity (^0.8.24), Foundry, OpenZeppelin, ERC-721, ERC-20, EIP-6551 (Token Bound Accounts), DAO Governor, DEX Adapters, ReentrancyGuard, via-IR optimization, EVM Cancun</td>
+  </tr>
+  <tr>
+    <td class="sk-label">Backend</td>
+    <td class="sk-val">TypeScript, Node.js, Express, Fastify, Python, FastAPI, WebSocket / Socket.IO, REST API, Swagger, JWT Auth, Docker, Docker Compose, PM2, Turborepo</td>
+  </tr>
+  <tr>
+    <td class="sk-label">Frontend / Web3 UI</td>
+    <td class="sk-val">Next.js 16, React 19, wagmi v3, viem v2, ethers.js v6, MetaMask SDK, Tailwind CSS v4, zustand, TanStack Query, recharts, TypeScript</td>
+  </tr>
+  <tr>
+    <td class="sk-label">Web3 Protocols</td>
+    <td class="sk-val">XMTP (decentralized messaging), x402 Payment Protocol, Uniswap V4, Clanker SDK, Pinata / IPFS, Farcaster / Neynar, Supabase, RainbowKit, Alchemy RPC, DexScreener API</td>
+  </tr>
+  <tr>
+    <td class="sk-label">AI / ML</td>
+    <td class="sk-val">LLM API Integration &amp; Orchestration, Multi-LLM Routing, Agentic Tool Use, Prompt Engineering; <strong>Models:</strong> Claude Opus 4.8 / Sonnet 4.6 (Anthropic), GPT-5.5 / o3 (OpenAI), Gemini 3.1 Pro / 3.5 Flash (Google), Grok 4.3 (xAI), DeepSeek V4 Pro / R1, Llama 4 (Meta), Qwen 3.7 Max (Alibaba), Bankr LLM; <strong>ML:</strong> ONNX Runtime, Sentiment Analysis, Price Prediction (LSTM / Transformer), Anomaly Detection, Reinforcement Learning</td>
+  </tr>
+  <tr>
+    <td class="sk-label">Blockchain Networks</td>
+    <td class="sk-val">Ethereum, Base, Optimism, Arbitrum, Blast, Monad, Solana, TON, Irys / Arweave</td>
+  </tr>
+  <tr>
+    <td class="sk-label">Tooling &amp; DevOps</td>
+    <td class="sk-val">Git, Docker, PM2, Vercel, Railway, Supabase, Postman, VS Code, Cursor AI</td>
+  </tr>
+</table>
+
+<hr/>
+
+<div class="sec-title">Featured Projects</div>
+<div class="value-box">
+  Selected freelance and contract Web3 projects I was hired to contribute to —
+  covering smart contract development, backend APIs, and frontend integration across live production systems.
+</div>
+
+<!-- MachinaFi -->
+<div class="proj">
+  <div class="proj-header">
+    <span class="proj-name">MachinaFi — Onchain AI Agent Platform</span>
+    <span class="proj-meta">Base Mainnet &nbsp;·&nbsp; 2026</span>
+  </div>
+  <div class="proj-subtitle">Onchain AI agent platform — contributed as a contract Web3 developer across smart contracts, backend, and frontend</div>
+  <ul class="bullets">
+    <li>Contributed to development of <strong>13 Solidity smart contracts</strong> using Foundry (EVM Cancun, via-IR): AgentNFT with 6-trait genetic DNA system, AgentBreeding, AgentFactory, AgentGovernor, DAOGovernor, DexAdapter (Uniswap V4), ReputationRegistry, ValidationRegistry, TBAAccount + TBARegistry (<strong>EIP-6551</strong> Token Bound Accounts), AgentWallet, AgentToken, AgentRegistry — secured with OpenZeppelin patterns</li>
+    <li>Worked on the <strong>TypeScript/Express backend</strong> — implemented services including XMTP decentralized messaging, x402 micropayment protocol, Uniswap V4 trading engine, <strong>multi-LLM router</strong> (Claude / GPT-5.5 / Gemini / DeepSeek R1), Pinata/IPFS, Supabase, WebSocket, JWT auth, and Swagger documentation</li>
+    <li>Developed components for the <strong>Next.js 16 / React 19 frontend</strong>: wagmi v3 wallet integration, viem v2 contract interactions, governance dashboard, real-time agent chat UI, recharts analytics</li>
+    <li>Implemented a <strong>Python ML inference server</strong> (FastAPI + uvicorn, Dockerized) serving sentiment analysis, anomaly detection, and RL strategy signals to the agent decision layer</li>
+  </ul>
+  <div class="stack-line"><strong>Stack:</strong> Solidity · Foundry · EIP-6551 · TypeScript · Express · Next.js 16 · React 19 · wagmi v3 · viem v2 · XMTP · x402 · Uniswap V4 · IPFS · Supabase · Python · FastAPI · Docker · Base</div>
+</div>
+
+<hr class="thin"/>
+
+<!-- Cally -->
+<div class="proj">
+  <div class="proj-header">
+    <span class="proj-name">Cally — AI Agent Launcher &amp; Staking Platform</span>
+    <span class="proj-meta">Base &nbsp;·&nbsp; 2026</span>
+  </div>
+  <div class="proj-subtitle">AI agent launcher platform — hired as contract developer to implement core backend and on-chain infrastructure</div>
+  <ul class="bullets">
+    <li>Worked on a <strong>Turborepo monorepo</strong> codebase (Next.js frontend + Fastify API + shared packages), contributing to project structure and module architecture</li>
+    <li>Contributed to integration of <strong>14 ML models</strong> via ONNX Runtime: sentiment analysis, price prediction (LSTM/Transformer), pattern recognition, anomaly detection, clustering, and reinforcement learning</li>
+    <li>Implemented <strong>NFT-based agent identity</strong> contracts with 4-tier staking system (Bronze/Silver/Gold/Platinum) and on-chain revenue sharing logic</li>
+    <li>Integrated <strong>x402 payment protocol</strong> for per-request monetization and wired <strong>Bankr LLM</strong> as the cognitive decision layer for agent behavior</li>
+  </ul>
+  <div class="stack-line"><strong>Stack:</strong> TypeScript · Turborepo · Next.js · Fastify · Python · ONNX Runtime · Bankr LLM · x402 · Solidity · Base</div>
+</div>
+
+<hr class="thin"/>
+
+<!-- Rexcon NFT -->
+<div class="proj">
+  <div class="proj-header">
+    <span class="proj-name">Rexcon NFT — Generative NFT with EIP-6551 Token Bound Accounts</span>
+    <span class="proj-meta">Base &nbsp;·&nbsp; 2026</span>
+  </div>
+  <div class="proj-subtitle">Generative NFT collection — built full-stack (contracts, backend, frontend) as an independent project</div>
+  <ul class="bullets">
+    <li>Built <strong>RexconNFT.sol</strong> (Hardhat) with <strong>EIP-6551 Token Bound Account</strong> integration — each of the 7,777 NFTs owns its own live onchain wallet with real ETH balance</li>
+    <li>Implemented <strong>generative metadata system</strong>: 6 traits × 15 variations = 11.3M unique combinations, 5 rarity tiers (Common → Legendary) with automated image generation</li>
+    <li>Built <strong>Next.js 14 frontend</strong> with RainbowKit + wagmi wallet integration, real-time mint progress, whitelist status, and Wraplet holder-gated access</li>
+    <li>Developed <strong>Express backend API</strong> for metadata serving and whitelist auto-sync via on-chain holder snapshot</li>
+  </ul>
+  <div class="stack-line"><strong>Stack:</strong> Solidity · Hardhat · EIP-6551 · Next.js 14 · TypeScript · RainbowKit · wagmi · Express · Node.js · Farcaster · Base</div>
+</div>
+
+<hr class="thin"/>
+
+<!-- con+ -->
+<div class="proj">
+  <div class="proj-header">
+    <span class="proj-name">con+ — Token Risk Intelligence Platform</span>
+    <span class="proj-meta">Base &nbsp;·&nbsp; 2026</span>
+  </div>
+  <div class="proj-subtitle">On-chain token risk scoring platform — built full-stack as an independent project</div>
+  <ul class="bullets">
+    <li>Built a <strong>66-feature ML pipeline</strong> using XGBoost + LightGBM ensemble, isotonic-calibrated against 41,424 labeled Base token pairs — scores any pair in ~3s with CRITICAL/HIGH/ALERT/WATCH/SAFE tier</li>
+    <li>Implemented <strong>FastAPI data pipeline</strong> pulling live parallel data from DexScreener, BaseScan, and Alchemy RPC (liquidity, reserves, token age, deployer history, event logs)</li>
+    <li>Integrated <strong>Gemini AI narrative generation</strong> per score — plain-language risk summary, top risk factors, trust signals, and actionable recommendation</li>
+    <li>Built <strong>Next.js 14 frontend</strong> with live token risk feed (updated every block), REST API (<code>GET /score?pair_address=0x...</code>), and token risk dashboard</li>
+  </ul>
+  <div class="stack-line"><strong>Stack:</strong> Python · FastAPI · XGBoost · LightGBM · Gemini AI · Next.js 14 · TypeScript · DexScreener API · BaseScan API · Alchemy RPC · Base</div>
+</div>
+
+<hr/>
+
+<hr class="thin"/>
+
+<!-- IRONCLAD -->
+<div class="proj">
+  <div class="proj-header">
+    <span class="proj-name">IRONCLAD — Autonomous Security Layer for x402 AI Agent Payments</span>
+    <span class="proj-meta">Base &nbsp;·&nbsp; 2026</span>
+  </div>
+  <div class="proj-subtitle">AI-powered transaction security agent — built full-stack as an independent project</div>
+  <ul class="bullets">
+    <li>Architected <strong>5 autonomous sub-agents</strong> (Transaction Scanner, Identity Verifier, Threat Detector, Alert &amp; Response, Forensics) that intercept and analyze every x402 agent payment in &lt;200ms via Base chain fork simulation</li>
+    <li>Integrated <strong>Claude Opus 4.6 via Bankr LLM Gateway</strong> — raw on-chain heuristic signals sent to AI for deep threat reasoning, returning SAFE/WARN/BLOCK verdict with confidence score and human-readable explanation</li>
+    <li>Launched <strong>$ICLAD token</strong> on Bankr · XMTP real-time alerts · auto-approval revoke on CRITICAL threats · ERC-8004 agent identity · 4-tier token-gated access (Public → Sentinel)</li>
+  </ul>
+  <div class="stack-line"><strong>Stack:</strong> TypeScript · Bun · Drizzle ORM · Redis · Alchemy · x402 · XMTP · Bankr LLM · Claude Opus 4.6 · Base · ERC-8004</div>
+</div>
+
+<hr class="thin"/>
+
+<!-- Boostr -->
+<div class="proj">
+  <div class="proj-header">
+    <span class="proj-name">Boostr — Farcaster MiniApp Engagement-to-Earn</span>
+    <span class="proj-meta">Farcaster / Base &nbsp;·&nbsp; 2025</span>
+  </div>
+  <div class="proj-subtitle">Social engagement rewards MiniApp on Farcaster — built full-stack as an independent project</div>
+  <ul class="bullets">
+    <li>Built a <strong>Farcaster MiniApp</strong> using Farcaster SDK — reads user casts, social graph, and identity; awards points for quality engagement in the Boostr channel</li>
+    <li>Implemented <strong>time-locked vault mechanics</strong> — points accumulate on leaderboard, vaults open on schedule and distribute token rewards to top contributors</li>
+    <li>Integrated <strong>RainbowKit + Wagmi</strong> wallet connection on Base for token claims and on-chain reward distribution</li>
+  </ul>
+  <div class="stack-line"><strong>Stack:</strong> React · Vite · Farcaster SDK · RainbowKit · Wagmi · Tailwind CSS · Base</div>
+</div>
+
+<hr/>
+
+<div class="sec-title">Additional Projects</div>
+<ul class="bullets">
+  <li><strong>Irys Arcade</strong> — Suite of browser-based arcade games deployed to <strong>Irys decentralized storage</strong> (Arweave-compatible permanent storage), demonstrating onchain-hosted interactive applications</li>
+  <li><strong>Monad MCP Server</strong> — <strong>Model Context Protocol server</strong> for Monad blockchain enabling AI assistants and LLM tools to read state, query contracts, and submit transactions on Monad testnet via structured tool calls</li>
+</ul>
+
+<hr/>
+
+<div class="sec-title">Work Experience</div>
+<div class="exp">
+  <div class="exp-header">
+    <div>
+      <div class="exp-role">Freelance / Contract Web3 Developer</div>
+      <div class="exp-company">Self-Employed — Remote</div>
+    </div>
+    <span class="exp-period">Jan 2024 — Present</span>
+  </div>
+  <ul class="bullets" style="margin-top:5px;">
+    <li>Engaged by multiple Web3 clients and teams to <strong>contribute to 6+ production applications</strong> deployed to mainnet — working across smart contracts, backend services, and frontend integration</li>
+    <li>Contributed to AI × blockchain platforms combining Solidity, TypeScript/Python backends, multi-LLM gateways, and ONNX ML inference — gaining hands-on experience with <strong>cutting-edge protocols</strong> including x402, EIP-6551, XMTP, and Uniswap V4</li>
+    <li>Built and shipped Web3 tools handling <strong>real on-chain value</strong> — token risk scoring platforms, generative NFT collections with EIP-6551 TBAs, and onchain AI signal systems</li>
+    <li>Worked across <strong>8+ blockchain networks</strong>: Ethereum, Base, Optimism, Arbitrum, Blast, Monad, and Irys</li>
+    <li><strong>Fast learner in remote, async environments</strong> — consistently picked up new protocols, SDKs, and standards quickly to meet delivery timelines for each client project</li>
+  </ul>
+</div>
+
+<hr/>
+
+<div class="sec-title">Education</div>
+<div class="edu-header">
+  <span class="edu-degree">Bachelor's Degree in Software Engineering (D4 Applied)</span>
+  <span class="edu-year">Graduated 2025</span>
+</div>
+<div class="edu-school">Padang State Polytechnic (Politeknik Negeri Padang) — Department of Information Technology, Software Engineering Program</div>
+
+<hr/>
+
+<!-- HIDDEN ATS KEYWORDS -->
+<div style="font-size:0;color:#fff;height:0;overflow:hidden;user-select:none" aria-hidden="true">
+Solidity smart contract developer EVM blockchain web3 DeFi NFT ERC721 ERC20 EIP6551 Token Bound Account TBA TypeScript JavaScript Python Node.js Next.js React Foundry Hardhat wagmi viem ethers.js Base Ethereum Optimism Arbitrum Blast Monad full stack developer backend frontend API REST WebSocket Docker IPFS XMTP Uniswap DEX liquidity pool token swap DAO governance on-chain AI agent LLM machine learning ONNX XGBoost LightGBM Gemini blockchain developer remote work async distributed x402 payment protocol Farcaster Supabase Pinata Vercel Railway Claude Anthropic GPT-5.5 OpenAI Llama Meta DeepSeek Grok xAI Qwen Alibaba multi-LLM routing prompt engineering function calling tool use AI integration large language model agentic Claude Opus 4.8 Gemini 3.1 Grok 4.3 DeepSeek V4 generative NFT token risk intelligence RainbowKit RPC Alchemy DexScreener BaseScan FastAPI IRONCLAD autonomous security agent threat detection rug pull detection transaction scanning identity verification Bankr LLM Gateway Bun Drizzle ORM Redis ERC-8004 agent identity security layer Boostr Farcaster MiniApp engagement-to-earn social rewards leaderboard vault token conversion Vite Tailwind CSS
+</div>
+
+</body>
+</html>

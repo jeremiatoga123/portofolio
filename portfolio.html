@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>togaa.dev — Full-Stack Web3 Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+:root{
+  --cream:#FFFDF5;--fg:#1E293B;
+  --muted:#F1F5F9;--muted-fg:#64748B;
+  --violet:#8B5CF6;--violet-d:#6D28D9;
+  --pink:#F472B6;--amber:#FBBF24;
+  --emerald:#34D399;--cyan:#06B6D4;
+  --border:#E2E8F0;--border-d:#CBD5E1;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--cream);color:var(--fg);
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  overflow-x:hidden;line-height:1.6;
+  background-image:radial-gradient(#D1D5DB 1.5px,transparent 1.5px);
+  background-size:28px 28px;background-attachment:fixed;
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;height:62px;
+  background:rgba(255,253,245,0.88);backdrop-filter:blur(16px);
+  border-bottom:2px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;
+  transition:box-shadow 0.3s;
+}
+nav.scrolled{box-shadow:0 4px 0px var(--border-d);}
+.nav-brand{font-family:'Outfit',sans-serif;font-weight:900;font-size:1rem;color:var(--violet);text-decoration:none;letter-spacing:-0.02em;}
+.nav-links{display:flex;gap:2rem;}
+.nav-links a{color:var(--muted-fg);font-family:'Outfit',sans-serif;font-size:0.72rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;transition:color 0.15s;}
+.nav-links a:hover{color:var(--fg);}
+.nav-cta{display:inline-flex;align-items:center;gap:0.4rem;background:var(--violet);color:#fff;font-family:'Outfit',sans-serif;font-weight:800;font-size:0.78rem;padding:0.45rem 1.1rem;border-radius:9999px;border:2px solid var(--fg);box-shadow:2px 2px 0px var(--fg);text-decoration:none;transition:transform 0.25s cubic-bezier(0.34,1.56,0.64,1),box-shadow 0.25s;}
+.nav-cta:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0px var(--fg);}
+@media(max-width:640px){.nav-links{display:none;}}
+
+/* BUTTONS */
+.btn-candy{display:inline-flex;align-items:center;gap:0.65rem;background:var(--violet);color:#fff;font-family:'Outfit',sans-serif;font-weight:800;font-size:0.9rem;padding:0.75rem 1.25rem 0.75rem 1.75rem;border-radius:9999px;border:2px solid var(--fg);box-shadow:4px 4px 0px var(--fg);text-decoration:none;transition:transform 0.28s cubic-bezier(0.34,1.56,0.64,1),box-shadow 0.28s;}
+.btn-candy:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0px var(--fg);}
+.btn-candy:active{transform:translate(2px,2px);box-shadow:2px 2px 0px var(--fg);}
+.btn-candy-arrow{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#fff;color:var(--violet);font-size:1rem;font-weight:900;flex-shrink:0;}
+.btn-ghost{display:inline-flex;align-items:center;gap:0.5rem;background:transparent;color:var(--fg);font-family:'Outfit',sans-serif;font-weight:800;font-size:0.9rem;padding:0.75rem 1.75rem;border-radius:9999px;border:2px solid var(--fg);text-decoration:none;transition:background 0.2s,transform 0.2s cubic-bezier(0.34,1.56,0.64,1);}
+.btn-ghost:hover{background:var(--amber);transform:translateY(-2px);}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:8rem 2.5rem 5rem;max-width:1100px;margin:0 auto;overflow:hidden;}
+.hd{position:absolute;pointer-events:none;z-index:0;will-change:transform;}
+.hd-1{width:420px;height:420px;border-radius:50%;background:var(--violet);opacity:0.07;top:-120px;right:-80px;}
+.hd-2{width:180px;height:180px;border-radius:50%;background:var(--amber);opacity:0.14;border:3px solid var(--fg);bottom:12%;left:-50px;}
+.hd-3{width:76px;height:76px;background:var(--pink);opacity:0.22;border-radius:14px;border:2px solid var(--fg);top:22%;right:18%;transform:rotate(16deg);}
+.hd-4{width:52px;height:52px;background:var(--emerald);opacity:0.24;border-radius:8px;border:2px solid var(--fg);bottom:24%;right:9%;transform:rotate(-12deg);}
+.hd-5{width:0;height:0;border-left:52px solid transparent;border-right:52px solid transparent;border-bottom:86px solid var(--cyan);opacity:0.13;top:58%;right:24%;}
+.hd-6{width:18px;height:18px;border-radius:50%;background:var(--violet);border:2px solid var(--fg);top:38%;left:6%;}
+.hd-7{width:12px;height:12px;border-radius:50%;background:var(--amber);border:2px solid var(--fg);top:18%;left:48%;}
+.hd-8{width:36px;height:36px;border-radius:50%;background:transparent;border:3px solid var(--pink);top:72%;left:32%;}
+.hd-9{width:22px;height:22px;background:var(--violet);opacity:0.15;border:2px solid var(--fg);border-radius:4px;top:28%;left:30%;transform:rotate(30deg);}
+.hero-content{position:relative;z-index:1;max-width:720px;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:0.5rem;background:#fff;border:2px solid var(--fg);color:var(--violet);font-family:'Outfit',sans-serif;font-size:0.7rem;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;padding:0.32rem 1rem;border-radius:9999px;box-shadow:3px 3px 0px var(--fg);margin-bottom:2rem;opacity:0;}
+.dot-live{width:7px;height:7px;border-radius:50%;background:var(--emerald);box-shadow:0 0 6px var(--emerald);animation:pulse-g 2s ease infinite;}
+@keyframes pulse-g{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(0.8)}}
+.hero h1{font-family:'Outfit',sans-serif;font-size:clamp(3.5rem,8vw,6.5rem);font-weight:900;line-height:1.0;letter-spacing:-0.04em;margin-bottom:1.5rem;color:var(--fg);opacity:0;}
+.h1-v{color:var(--violet);}.h1-outline{-webkit-text-stroke:3px var(--fg);color:transparent;}
+.hero-desc{font-size:1.05rem;color:var(--muted-fg);max-width:560px;line-height:1.75;margin-bottom:2.5rem;opacity:0;}
+.hero-desc strong{color:var(--fg);}
+.hero-actions{display:flex;flex-wrap:wrap;gap:1rem;margin-bottom:4rem;opacity:0;}
+.hero-stats{display:flex;flex-wrap:wrap;border:2px solid var(--fg);border-radius:18px;background:#fff;box-shadow:5px 5px 0px var(--fg);overflow:hidden;width:fit-content;opacity:0;}
+.stat-item{padding:1.2rem 2rem;border-right:2px solid var(--fg);transition:background 0.2s;}
+.stat-item:last-child{border-right:none;}
+.stat-item:hover{background:var(--muted);}
+.stat-num{font-family:'Outfit',sans-serif;font-size:2rem;font-weight:900;color:var(--violet);line-height:1;margin-bottom:0.3rem;}
+.stat-label{font-size:0.7rem;color:var(--muted-fg);font-weight:600;letter-spacing:0.04em;}
+
+/* SECTIONS */
+.sec{position:relative;padding:6rem 0;overflow:hidden;}
+.sec-inner{max-width:1100px;margin:0 auto;padding:0 2.5rem;}
+.sec-eyebrow{display:inline-flex;align-items:center;gap:0.45rem;background:#fff;border:2px solid var(--fg);color:var(--violet);font-family:'Outfit',sans-serif;font-size:0.7rem;font-weight:800;letter-spacing:0.16em;text-transform:uppercase;padding:0.28rem 1rem;border-radius:9999px;box-shadow:3px 3px 0px var(--fg);margin-bottom:1.25rem;}
+.sec-h{font-family:'Outfit',sans-serif;font-size:clamp(2rem,4vw,3rem);font-weight:900;letter-spacing:-0.02em;line-height:1.1;color:var(--fg);margin-bottom:0.5rem;}
+.sq{position:relative;display:inline-block;}
+.sq::after{content:'';position:absolute;bottom:-5px;left:0;right:0;height:5px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='5'%3E%3Cpath d='M0 2.5 Q5 0 10 2.5 Q15 5 20 2.5 Q25 0 30 2.5 Q35 5 40 2.5' fill='none' stroke='%238B5CF6' stroke-width='2'/%3E%3C/svg%3E") repeat-x;}
+.av{color:var(--violet);}.apk{color:var(--pink);}
+.sec-sub{color:var(--muted-fg);font-size:0.95rem;margin-bottom:2.75rem;max-width:520px;}
+.pg-divider{border:none;border-top:2px solid var(--border);max-width:1100px;margin:0 auto;}
+
+/* SKILLS */
+.sk-d{position:absolute;pointer-events:none;}
+.sk-d1{width:280px;height:280px;border-radius:50%;background:var(--amber);opacity:0.09;top:-60px;right:-40px;}
+.sk-d2{width:120px;height:120px;border-radius:50%;background:var(--pink);opacity:0.13;bottom:30px;left:-30px;}
+.sk-d3{width:60px;height:60px;border-radius:8px;background:var(--violet);opacity:0.08;top:45%;left:1%;transform:rotate(20deg);}
+.sticker-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.25rem;margin-bottom:2.5rem;position:relative;z-index:1;}
+.sc{background:#fff;border:2px solid var(--fg);border-radius:18px;padding:1.5rem;box-shadow:6px 6px 0px var(--fg);transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1),box-shadow 0.3s;opacity:0;}
+.sc:hover{transform:translate(-3px,-3px) rotate(-0.8deg);box-shadow:9px 9px 0px var(--fg);}
+.sc-icon{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;border:2px solid var(--fg);font-size:1.35rem;margin-bottom:0.9rem;}
+.sc-v .sc-icon{background:var(--violet);}.sc-pk .sc-icon{background:var(--pink);}.sc-am .sc-icon{background:var(--amber);}.sc-em .sc-icon{background:var(--emerald);}.sc-cy .sc-icon{background:var(--cyan);}
+.sc-ttl{font-family:'Outfit',sans-serif;font-size:0.7rem;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:var(--fg);margin-bottom:0.75rem;}
+.sc-tags{display:flex;flex-wrap:wrap;gap:0.3rem;}
+.sc-tag{background:var(--muted);border:1.5px solid var(--border-d);color:var(--fg);font-size:0.72rem;font-weight:500;padding:0.2rem 0.65rem;border-radius:9999px;transition:background 0.15s,border-color 0.15s;}
+.sc:hover .sc-tag{background:#ede9fe;border-color:#c4b5fd;}
+.sc-pk:hover .sc-tag{background:#fce7f3;border-color:#f9a8d4;}
+.sc-am:hover .sc-tag{background:#fef3c7;border-color:#fde68a;}
+.sc-em:hover .sc-tag{background:#d1fae5;border-color:#6ee7b7;}
+.sc-cy:hover .sc-tag{background:#cffafe;border-color:#67e8f9;}
+.chain-strip{display:flex;flex-wrap:wrap;gap:0.6rem;padding-top:2rem;border-top:2px solid var(--border);position:relative;z-index:1;}
+.chain-pill{display:inline-flex;align-items:center;gap:0.4rem;background:#fff;border:2px solid var(--fg);padding:0.38rem 1rem;border-radius:9999px;font-family:'Outfit',sans-serif;font-size:0.78rem;font-weight:700;color:var(--fg);box-shadow:3px 3px 0px var(--fg);transition:transform 0.28s cubic-bezier(0.34,1.56,0.64,1),box-shadow 0.28s;}
+.chain-pill:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0px var(--fg);}
+.cdot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+
+/* PROJECTS SHARED */
+.pr-d{position:absolute;pointer-events:none;}
+.pr-d1{width:160px;height:160px;border-radius:50%;background:var(--violet);opacity:0.05;top:-40px;right:5%;}
+.pr-d2{width:80px;height:80px;border-radius:10px;background:var(--pink);opacity:0.1;border:2px solid var(--fg);bottom:5%;left:3%;transform:rotate(-12deg);}
+
+/* APP MOCKUP BASE */
+.dmk{background:rgba(4,4,14,0.98);border:2px solid var(--fg);border-radius:14px;overflow:hidden;font-family:'Courier New',monospace;box-shadow:6px 6px 0px var(--fg);}
+.dmk-sm{box-shadow:4px 4px 0px var(--fg);border-radius:12px;}
+.mk-bar{display:flex;align-items:center;gap:0.4rem;background:rgba(255,255,255,0.02);border-bottom:1px solid rgba(255,255,255,0.07);padding:0.5rem 0.75rem;}
+.ad-r{background:#ff5f57;}.ad-y{background:#febc2e;}.ad-g{background:#28c840;}
+.mkd{width:8px;height:8px;border-radius:50%;}
+.mk-title{flex:1;text-align:center;font-size:0.6rem;color:#475569;font-weight:600;font-family:'Outfit',sans-serif;}
+.mk-tag{font-size:0.56rem;font-weight:700;padding:0.1rem 0.4rem;border-radius:4px;font-family:'Outfit',sans-serif;}
+.mk-base{color:#93c5fd;background:rgba(0,82,255,0.12);border:1px solid rgba(0,82,255,0.2);}
+.mk-mon{color:#a78bfa;background:rgba(131,110,249,0.12);border:1px solid rgba(131,110,249,0.2);}
+.mk-irys{color:#f97316;background:rgba(249,115,22,0.12);border:1px solid rgba(249,115,22,0.2);}
+.mk-eth{color:#94a3b8;background:rgba(99,118,188,0.12);border:1px solid rgba(99,118,188,0.2);}
+.mk-tg{font-size:0.58rem;color:#38bdf8;background:rgba(56,189,248,0.1);border:1px solid rgba(56,189,248,0.2);}
+.mk-body{padding:0.65rem 0.75rem;display:flex;flex-direction:column;gap:0.3rem;}
+
+/* dark text helpers */
+.dt{font-size:0.58rem;color:#475569;}
+.dt.ok{color:#10b981;}.dt.warn{color:#fbbf24;}.dt.err{color:#f87171;}.dt.hi{color:#e2e8f0;}.dt.acc{color:#a78bfa;}.dt.cy{color:#06b6d4;}.dt.pk{color:#f472b6;}.dt.am{color:#fbbf24;}
+.drow{display:flex;justify-content:space-between;align-items:center;gap:0.4rem;}
+.dsep{border-top:1px solid rgba(255,255,255,0.05);margin:0.3rem 0;}
+.dpill{font-size:0.52rem;font-weight:700;padding:0.1rem 0.4rem;border-radius:4px;font-family:'Outfit',sans-serif;}
+.dpill-v{background:rgba(124,58,237,0.14);border:1px solid rgba(124,58,237,0.3);color:#a78bfa;}
+.dpill-g{background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.25);color:#10b981;}
+.dpill-b{background:rgba(0,82,255,0.1);border:1px solid rgba(0,82,255,0.22);color:#60a5fa;}
+.dpill-y{background:rgba(250,189,36,0.1);border:1px solid rgba(250,189,36,0.22);color:#fbbf24;}
+.dpill-r{background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.22);color:#f87171;}
+.dpill-cy{background:rgba(6,182,212,0.1);border:1px solid rgba(6,182,212,0.22);color:#06b6d4;}
+.dpill-o{background:rgba(249,115,22,0.1);border:1px solid rgba(249,115,22,0.22);color:#f97316;}
+.dpbar{height:13px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:3px;overflow:hidden;margin:0.1rem 0;}
+.dpbar-fill{height:100%;display:flex;align-items:center;justify-content:flex-end;padding-right:0.4rem;font-size:0.5rem;color:#fff;font-weight:700;font-family:'Outfit',sans-serif;}
+
+/* FEATURED PROJECT */
+.fp{position:relative;background:#fff;border:2px solid var(--fg);border-radius:24px;box-shadow:8px 8px 0px var(--pink);overflow:hidden;margin-bottom:1.5rem;transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1),box-shadow 0.3s;opacity:0;}
+.fp:hover{transform:translate(-3px,-3px);box-shadow:11px 11px 0px var(--pink);}
+.fp-top{height:4px;background:linear-gradient(90deg,var(--violet),var(--pink),var(--amber));}
+.fp-bgw{position:absolute;font-family:'Outfit',sans-serif;font-size:clamp(60px,10vw,150px);font-weight:900;opacity:0.04;letter-spacing:-0.04em;text-transform:uppercase;color:var(--fg);user-select:none;pointer-events:none;top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;z-index:0;}
+.fp-in{display:grid;grid-template-columns:1fr 1fr;gap:3rem;padding:2.5rem;align-items:start;position:relative;z-index:1;}
+@media(max-width:700px){.fp-in{grid-template-columns:1fr;gap:1.5rem;}}
+.fp-badge{display:inline-flex;align-items:center;background:var(--violet);color:#fff;font-family:'Outfit',sans-serif;font-size:0.65rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;padding:0.22rem 0.65rem;border-radius:6px;border:1.5px solid var(--fg);box-shadow:2px 2px 0px var(--fg);margin-bottom:1rem;}
+.fp-year{color:var(--muted-fg);font-size:0.78rem;font-weight:600;margin-bottom:0.25rem;}
+.fp-name{font-family:'Outfit',sans-serif;font-size:1.9rem;font-weight:900;letter-spacing:-0.02em;line-height:1.1;color:var(--fg);margin-bottom:0.3rem;}
+.fp-tl{color:var(--violet);font-size:0.9rem;font-weight:700;margin-bottom:1rem;}
+.fp-desc{color:var(--muted-fg);font-size:0.875rem;line-height:1.65;margin-bottom:1.25rem;}
+.fp-hl{list-style:none;display:flex;flex-direction:column;gap:0.5rem;margin-bottom:1.5rem;}
+.fp-hl li{display:flex;align-items:flex-start;gap:0.5rem;font-size:0.83rem;color:var(--muted-fg);}
+.fp-dot{width:5px;height:5px;border-radius:50%;background:var(--violet);flex-shrink:0;margin-top:7px;}
+.fp-stack{display:flex;flex-wrap:wrap;gap:0.4rem;}
+.fp-tag{background:var(--muted);border:1.5px solid var(--border-d);color:var(--fg);font-size:0.7rem;font-weight:600;padding:0.2rem 0.6rem;border-radius:6px;}
+
+/* 2-COL SUB */
+.proj-2col{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-bottom:1.25rem;}
+@media(max-width:700px){.proj-2col{grid-template-columns:1fr;}}
+.sub-fp-wide .sub-fp-body{display:grid;grid-template-columns:1.05fr 1fr;gap:2rem;align-items:start;}
+@media(max-width:700px){.sub-fp-wide .sub-fp-body{grid-template-columns:1fr;gap:1.25rem;}}
+.sub-fp{background:#fff;border:2px solid var(--fg);border-radius:20px;overflow:hidden;box-shadow:5px 5px 0px var(--fg);transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1),box-shadow 0.3s;opacity:0;}
+.sub-fp:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0px var(--fg);}
+.sub-fp-top{height:3px;}
+.sub-fp-body{padding:1.75rem;}
+.sub-badge{display:inline-flex;align-items:center;font-family:'Outfit',sans-serif;font-size:0.65rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;padding:0.22rem 0.65rem;border-radius:6px;border:1.5px solid var(--fg);box-shadow:2px 2px 0px var(--fg);margin-bottom:0.85rem;}
+.sub-year{color:var(--muted-fg);font-size:0.75rem;font-weight:600;margin-bottom:0.2rem;}
+.sub-name{font-family:'Outfit',sans-serif;font-size:1.4rem;font-weight:900;letter-spacing:-0.02em;color:var(--fg);margin-bottom:0.3rem;}
+.sub-tl{font-size:0.875rem;font-weight:700;margin-bottom:0.85rem;}
+.sub-desc{color:var(--muted-fg);font-size:0.845rem;line-height:1.6;margin-bottom:1rem;}
+.sub-hl{list-style:none;display:flex;flex-direction:column;gap:0.35rem;margin-bottom:1rem;}
+.sub-hl li{display:flex;align-items:flex-start;gap:0.4rem;font-size:0.78rem;color:var(--muted-fg);}
+.sub-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;margin-top:7px;}
+.sub-stack{display:flex;flex-wrap:wrap;gap:0.35rem;margin-bottom:1rem;}
+.sub-tag{font-size:0.68rem;font-weight:600;padding:0.18rem 0.55rem;border-radius:6px;border:1.5px solid var(--fg);}
+
+/* STANDARD PROJECT CARD */
+.pc{background:#fff;border:2px solid var(--fg);border-radius:16px;padding:1.5rem;display:flex;flex-direction:column;gap:0.75rem;box-shadow:4px 4px 0px var(--fg);position:relative;overflow:hidden;transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1),box-shadow 0.3s;opacity:0;}
+.pc:hover{transform:translate(-3px,-3px);box-shadow:7px 7px 0px var(--fg);}
+.pc-meta{display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;}
+.pc-net{display:inline-flex;align-items:center;gap:0.3rem;font-family:'Outfit',sans-serif;font-size:0.65rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;padding:0.18rem 0.55rem;border-radius:5px;width:fit-content;border:1.5px solid var(--fg);}
+.pc-net-b{background:rgba(0,82,255,0.07);color:#1d4ed8;}
+.pc-net-m{background:rgba(131,110,249,0.07);color:#6d28d9;}
+.pc-net-e{background:rgba(99,118,188,0.07);color:#334155;}
+.pc-net-i{background:rgba(249,115,22,0.07);color:#c2410c;}
+.pc-yr{font-family:'Outfit',sans-serif;font-size:0.62rem;font-weight:700;color:var(--muted-fg);}
+.pc-nm{font-family:'Outfit',sans-serif;font-size:1rem;font-weight:800;color:var(--fg);}
+.pc-dc{font-size:0.8rem;color:var(--muted-fg);line-height:1.55;flex:1;}
+.pc-bl{list-style:none;display:flex;flex-direction:column;gap:0.3rem;}
+.pc-bl li{display:flex;gap:0.4rem;font-size:0.77rem;color:var(--muted-fg);align-items:flex-start;}
+.pc-bl li::before{content:'→';color:var(--violet);font-size:0.7rem;margin-top:2px;flex-shrink:0;}
+.pc-stk{display:flex;flex-wrap:wrap;gap:0.3rem;}
+.pc-t{background:var(--muted);border:1.5px solid var(--border-d);color:var(--fg);font-size:0.67rem;font-weight:500;padding:0.15rem 0.45rem;border-radius:5px;}
+
+/* EXPERIENCE */
+.exp-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;}
+@media(max-width:700px){.exp-grid{grid-template-columns:1fr;}}
+.exp-card{background:#fff;border:2px solid var(--fg);border-radius:20px;padding:2rem;box-shadow:5px 5px 0px var(--fg);opacity:0;transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1),box-shadow 0.3s;}
+.exp-card:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0px var(--fg);}
+.exp-top-bar{height:3px;border-radius:2px;margin-bottom:1.5rem;}
+.exp-role{font-family:'Outfit',sans-serif;font-size:1.15rem;font-weight:900;color:var(--fg);margin-bottom:0.25rem;}
+.exp-org{font-size:0.85rem;font-weight:700;color:var(--violet);margin-bottom:0.2rem;}
+.exp-period{display:inline-flex;align-items:center;gap:0.4rem;background:var(--muted);border:1.5px solid var(--border-d);font-size:0.7rem;font-weight:700;color:var(--muted-fg);padding:0.2rem 0.65rem;border-radius:9999px;margin-bottom:1.1rem;}
+.exp-period .dot-live{width:6px;height:6px;}
+.exp-bl{list-style:none;display:flex;flex-direction:column;gap:0.45rem;}
+.exp-bl li{display:flex;align-items:flex-start;gap:0.45rem;font-size:0.8rem;color:var(--muted-fg);line-height:1.5;}
+.exp-bl li::before{content:'◆';color:var(--violet);font-size:0.5rem;margin-top:5px;flex-shrink:0;}
+.edu-card{background:#fff;border:2px solid var(--fg);border-radius:20px;padding:2rem;box-shadow:5px 5px 0px var(--amber);opacity:0;transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1),box-shadow 0.3s;}
+.edu-card:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0px var(--amber);}
+
+/* CTA */
+.cta-sec{position:relative;padding:7rem 2.5rem;text-align:center;overflow:hidden;border-top:2px solid var(--border);}
+.cd{position:absolute;pointer-events:none;}
+.cd1{width:500px;height:500px;border-radius:50%;background:var(--amber);opacity:0.08;left:50%;top:50%;transform:translate(-50%,-50%);}
+.cd2{width:90px;height:90px;border-radius:50%;background:var(--pink);opacity:0.2;border:3px solid var(--fg);top:12%;left:8%;}
+.cd3{width:55px;height:55px;background:var(--emerald);opacity:0.25;border:3px solid var(--fg);border-radius:12px;top:18%;right:9%;transform:rotate(18deg);}
+.cd4{width:0;height:0;border-left:38px solid transparent;border-right:38px solid transparent;border-bottom:58px solid var(--violet);opacity:0.14;bottom:22%;left:10%;}
+.cd5{width:50px;height:50px;border-radius:50%;background:var(--violet);opacity:0.14;border:3px solid var(--fg);bottom:25%;right:8%;}
+.cta-in{position:relative;z-index:1;max-width:700px;margin:0 auto;}
+.cta-ey{display:inline-flex;align-items:center;gap:0.45rem;background:#fff;border:2px solid var(--fg);color:var(--violet);font-family:'Outfit',sans-serif;font-size:0.7rem;font-weight:800;letter-spacing:0.16em;text-transform:uppercase;padding:0.28rem 1rem;border-radius:9999px;box-shadow:3px 3px 0px var(--fg);margin-bottom:1.5rem;}
+.cta-h{font-family:'Outfit',sans-serif;font-size:clamp(2.5rem,5vw,4rem);font-weight:900;letter-spacing:-0.03em;line-height:1.05;color:var(--fg);margin-bottom:1rem;}
+.cta-h .cv{color:var(--violet);text-shadow:2px 2px 0px var(--fg);}
+.cta-h .ca{color:var(--amber);text-shadow:2px 2px 0px var(--fg);}
+.cta-sub{color:var(--muted-fg);font-size:1.05rem;max-width:460px;margin:0 auto 2.5rem;line-height:1.7;}
+.cta-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;}
+
+/* FOOTER */
+footer{background:var(--fg);padding:2rem 2.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
+.f-brand{font-family:'Outfit',sans-serif;font-size:0.9rem;font-weight:900;color:#fff;}
+.f-links{display:flex;gap:1.25rem;}
+.f-links a{font-size:0.78rem;color:#475569;text-decoration:none;font-weight:600;transition:color 0.15s;}
+.f-links a:hover{color:#e2e8f0;}
+.f-right{font-size:0.75rem;color:#475569;}
+.f-dot{color:var(--violet);margin:0 0.4rem;}
+
+/* PROJECT GRID LAYOUTS */
+.proj-3col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.25rem;}
+@media(max-width:900px){.proj-3col{grid-template-columns:1fr 1fr;}}
+@media(max-width:600px){.proj-3col{grid-template-columns:1fr;}}
+.proj-2col-eq{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;}
+@media(max-width:700px){.proj-2col-eq{grid-template-columns:1fr;}}
+
+/* ── MOBILE ── */
+@media(max-width:640px){
+  /* spacing */
+  nav{padding:0 1rem;}
+  .sec-inner{padding:0 1rem;}
+  .sec{padding:3.5rem 0;}
+  .hero{padding:5.5rem 1rem 3rem;}
+  .cta-sec{padding:4.5rem 1rem;}
+  footer{padding:1.5rem 1rem;flex-direction:column;align-items:flex-start;gap:0.75rem;}
+  .f-links{justify-content:flex-start;}
+
+  /* hide floating decorative shapes — they overlap text on narrow screens */
+  .hd{display:none;}
+
+  /* hero */
+  .hero h1{font-size:clamp(2.6rem,11vw,4rem);}
+
+  /* stack all 3 hero action buttons vertically */
+  .hero-actions{flex-direction:column;align-items:flex-start;gap:0.65rem;}
+
+  /* hero-stats: 4 items → 2×2 grid */
+  .hero-stats{width:100%;display:grid;grid-template-columns:1fr 1fr;border-radius:14px;}
+  .stat-item{padding:0.85rem 0.75rem;text-align:center;border-right:none;border-bottom:2px solid var(--fg);}
+  .stat-item:nth-child(odd){border-right:2px solid var(--fg);}
+  .stat-item:nth-child(3),.stat-item:nth-child(4){border-bottom:none;}
+  .stat-item:last-child{border-right:none;}
+  .stat-num{font-size:1.4rem;}
+  .stat-label{font-size:0.65rem;}
+
+  /* card internals */
+  .fp-in{padding:1.5rem;}
+  .fp-name{font-size:1.5rem;}
+  .sub-fp-body{padding:1.25rem;}
+  .sub-name{font-size:1.2rem;}
+  .exp-card,.edu-card{padding:1.5rem;}
+  .pc{padding:1.1rem;}
+
+  /* CTA buttons */
+  .cta-btns{flex-direction:column;align-items:center;}
+  .cta-btns>*{width:100%;max-width:300px;justify-content:center;}
+}
+
+@media(prefers-reduced-motion:reduce){*{animation-duration:0.01ms!important;transition-duration:0.01ms!important;}}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <span class="nav-brand">TOGAA.DEV</span>
+  <div class="nav-links">
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="mailto:miajere15@gmail.com" class="nav-cta">Hire Me ↗</a>
+</nav>
+
+<!-- ═══════════ HERO ═══════════ -->
+<div class="hero">
+  <div class="hd hd-1" data-speed="0.04"></div><div class="hd hd-2" data-speed="0.07"></div>
+  <div class="hd hd-3" data-speed="0.05"></div><div class="hd hd-4" data-speed="0.09"></div>
+  <div class="hd hd-5" data-speed="0.06"></div><div class="hd hd-6" data-speed="0.12"></div>
+  <div class="hd hd-7" data-speed="0.08"></div><div class="hd hd-8" data-speed="0.05"></div>
+  <div class="hd hd-9" data-speed="0.1"></div>
+  <div class="hero-content">
+    <h1 id="hero-h1"><span class="h1-v">Full-Stack</span><br/>Web3 <span class="h1-outline">Dev</span></h1>
+    <p class="hero-desc" id="hero-desc">Freelance &amp; contract Web3 developer with <strong>2+ years of hands-on experience</strong> building production-grade dApps across multiple client projects. Full Web3 stack: <strong>Solidity · TypeScript · Next.js · Python</strong> — deployed across 8+ EVM chains.</p>
+    <div class="hero-actions" id="hero-acts">
+      <a href="mailto:miajere15@gmail.com" class="btn-candy">Hire Me <span class="btn-candy-arrow">→</span></a>
+      <a href="https://x.com/jeremia069" target="_blank" class="btn-ghost">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.259 5.632zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        @jeremia069
+      </a>
+      <a href="https://www.linkedin.com/in/jeremia-toga-barita-tua-silaban-943284349/" target="_blank" class="btn-ghost">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.114 20.452H3.558V9h3.556v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn
+      </a>
+    </div>
+    <div class="hero-stats" id="hero-stats">
+      <div class="stat-item"><div class="stat-num" data-count="6">0</div><div class="stat-label">Mainnet Apps</div></div>
+      <div class="stat-item"><div class="stat-num" data-count="13">0</div><div class="stat-label">Smart Contracts</div></div>
+      <div class="stat-item"><div class="stat-num" data-count="8">0</div><div class="stat-label">EVM Chains</div></div>
+      <div class="stat-item"><div class="stat-num" id="stat-yr">0</div><div class="stat-label">Years Experience</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ SKILLS ═══════════ -->
+<hr class="pg-divider"/>
+<div class="sec" id="skills">
+  <div class="sk-d sk-d1"></div><div class="sk-d sk-d2"></div><div class="sk-d sk-d3"></div>
+  <div class="sec-inner" style="position:relative;z-index:1;">
+    <div class="sec-eyebrow">🛠 What I Work With</div>
+    <h2 class="sec-h">Technical <span class="av sq">Stack</span></h2>
+    <p class="sec-sub">End-to-end Web3 development — Solidity smart contracts to production Next.js frontends, including AI/ML inference pipelines.</p>
+    <div class="sticker-grid" id="skill-grid">
+      <div class="sc sc-v"><div class="sc-icon">📄</div><div class="sc-ttl">Smart Contracts</div><div class="sc-tags"><span class="sc-tag">Solidity ^0.8.24</span><span class="sc-tag">Foundry</span><span class="sc-tag">OpenZeppelin</span><span class="sc-tag">ERC-721 / ERC-20</span><span class="sc-tag">EIP-6551 TBA</span><span class="sc-tag">DAO Governor</span><span class="sc-tag">DEX Adapters</span><span class="sc-tag">via-IR · EVM Cancun</span></div></div>
+      <div class="sc sc-pk"><div class="sc-icon">⚙️</div><div class="sc-ttl">Backend</div><div class="sc-tags"><span class="sc-tag">TypeScript</span><span class="sc-tag">Node.js</span><span class="sc-tag">Express</span><span class="sc-tag">Fastify</span><span class="sc-tag">Python</span><span class="sc-tag">FastAPI</span><span class="sc-tag">WebSocket</span><span class="sc-tag">Docker</span><span class="sc-tag">PM2</span><span class="sc-tag">JWT Auth</span></div></div>
+      <div class="sc sc-am"><div class="sc-icon">🖥️</div><div class="sc-ttl">Frontend / Web3 UI</div><div class="sc-tags"><span class="sc-tag">Next.js 16</span><span class="sc-tag">React 19</span><span class="sc-tag">wagmi v3</span><span class="sc-tag">viem v2</span><span class="sc-tag">ethers.js v6</span><span class="sc-tag">Tailwind CSS v4</span><span class="sc-tag">zustand</span><span class="sc-tag">TanStack Query</span></div></div>
+      <div class="sc sc-em"><div class="sc-icon">🔗</div><div class="sc-ttl">Web3 Protocols</div><div class="sc-tags"><span class="sc-tag">XMTP</span><span class="sc-tag">x402 Payment Protocol</span><span class="sc-tag">Uniswap V4</span><span class="sc-tag">Clanker SDK</span><span class="sc-tag">EIP-6551 TBA</span><span class="sc-tag">Pinata / IPFS</span><span class="sc-tag">Farcaster / Neynar</span><span class="sc-tag">RainbowKit</span><span class="sc-tag">Supabase</span></div></div>
+      <div class="sc sc-v"><div class="sc-icon">🤖</div><div class="sc-ttl">AI / ML</div><div class="sc-tags"><span class="sc-tag">Multi-LLM Routing</span><span class="sc-tag">Agentic Tool Use</span><span class="sc-tag">Claude Opus 4.8</span><span class="sc-tag">GPT-5.5 / o3</span><span class="sc-tag">Gemini 3.1 Pro</span><span class="sc-tag">Grok 4.3</span><span class="sc-tag">DeepSeek V4 Pro</span><span class="sc-tag">ONNX Runtime</span><span class="sc-tag">Bankr LLM</span></div></div>
+      <div class="sc sc-cy"><div class="sc-icon">⛓️</div><div class="sc-ttl">Blockchain Networks</div><div class="sc-tags"><span class="sc-tag">Ethereum</span><span class="sc-tag">Base</span><span class="sc-tag">Optimism</span><span class="sc-tag">Arbitrum</span><span class="sc-tag">Blast</span><span class="sc-tag">Monad</span><span class="sc-tag">Solana</span><span class="sc-tag">TON</span><span class="sc-tag">Irys / Arweave</span></div></div>
+    </div>
+    <div class="chain-strip" id="chain-strip">
+      <div class="chain-pill"><span class="cdot" style="background:#627eea"></span>Ethereum</div>
+      <div class="chain-pill"><span class="cdot" style="background:#0052ff"></span>Base</div>
+      <div class="chain-pill"><span class="cdot" style="background:#ff0420"></span>Optimism</div>
+      <div class="chain-pill"><span class="cdot" style="background:#28a0f0"></span>Arbitrum</div>
+      <div class="chain-pill"><span class="cdot" style="background:#d4d400;outline:1px solid #aaa"></span>Blast</div>
+      <div class="chain-pill"><span class="cdot" style="background:#836ef9"></span>Monad</div>
+      <div class="chain-pill"><span class="cdot" style="background:#9945ff"></span>Solana</div>
+      <div class="chain-pill"><span class="cdot" style="background:#0098ea"></span>TON</div>
+      <div class="chain-pill"><span class="cdot" style="background:#ff8451"></span>Irys</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ PROJECTS ═══════════ -->
+<hr class="pg-divider"/>
+<div class="sec" id="projects">
+  <div class="pr-d pr-d1"></div><div class="pr-d pr-d2"></div>
+  <div class="sec-inner" style="position:relative;z-index:1;">
+    <div class="sec-eyebrow">⚡ What I've Built</div>
+    <h2 class="sec-h">Featured <span class="apk sq">Projects</span></h2>
+    <p class="sec-sub">Production-grade Web3 systems contributed as a contract developer — smart contracts, backend services, and full frontends.</p>
+
+    <!-- ── MachinaFi ── -->
+    <div class="fp" id="fp-machinafi">
+      <div class="fp-top"></div>
+      <div class="fp-bgw">MACHINAFI</div>
+      <div class="fp-in">
+        <div>
+          <div class="fp-badge">⭐ Flagship Contract</div>
+          <div class="fp-year">Base Mainnet · 2026</div>
+          <div class="fp-name">MachinaFi</div>
+          <div class="fp-tl">Onchain AI Agent Platform · Token: $MAFI</div>
+          <p class="fp-desc">Contributed as contract Web3 developer. Full-stack platform where users mint AI agents as NFTs — each with unique DNA traits, its own ERC-6551 Token Bound Account, Bankr-powered trading, and agent governance via DAO.</p>
+          <ul class="fp-hl">
+            <li><span class="fp-dot"></span><strong>13 Solidity contracts</strong> (Foundry, EVM Cancun, via-IR): AgentNFT + 6-trait DNA, AgentBreeding, AgentFactory, AgentGovernor, DAOGovernor, DexAdapter (Uniswap V4), ReputationRegistry, ValidationRegistry, TBAAccount + TBARegistry (EIP-6551), AgentWallet, AgentToken, AgentRegistry</li>
+            <li><span class="fp-dot"></span><strong>TypeScript/Express backend</strong>: XMTP messaging, x402 micropayments, multi-LLM router (Claude 4.6 / GPT-5.5 / Gemini / DeepSeek R1), Bankr Swap + anti-MEV Flashbots, ERC-8004 agent identity, Supabase, real-time WebSocket</li>
+            <li><span class="fp-dot"></span><strong>Next.js 16 / React 19 frontend</strong>: wagmi v3, viem v2, governance dashboard, agent chat UI, staking tiers (Bronze → Silver → Gold → Diamond), recharts analytics</li>
+            <li><span class="fp-dot"></span><strong>Python FastAPI ML server</strong> (Dockerized, 5 models): sentiment analysis, anomaly detection, price prediction, pattern recognition, RL strategy signals</li>
+          </ul>
+          <div class="fp-stack">
+            <span class="fp-tag">Solidity</span><span class="fp-tag">Foundry</span><span class="fp-tag">EIP-6551</span><span class="fp-tag">TypeScript</span><span class="fp-tag">Next.js 16</span><span class="fp-tag">wagmi v3</span><span class="fp-tag">XMTP</span><span class="fp-tag">x402</span><span class="fp-tag">Uniswap V4</span><span class="fp-tag">Bankr</span><span class="fp-tag">ERC-8004</span><span class="fp-tag">Python</span><span class="fp-tag">ONNX</span>
+          </div>
+        </div>
+        <!-- MachinaFi Live Preview -->
+        <div class="dmk">
+          <div class="mk-bar">
+            <span class="mkd ad-r"></span><span class="mkd ad-y"></span><span class="mkd ad-g"></span>
+            <span class="mk-title">MachinaFi · Live Preview</span>
+            <span class="mk-tag mk-base">⬟ Base Mainnet</span>
+          </div>
+          <div style="overflow:hidden;max-height:320px;"><img src="./screenshots/live-machinafi.png" style="width:100%;display:block;object-fit:cover;object-position:top;" alt="MachinaFi"/></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Cally + Hanwu-AGI ── -->
+    <div class="proj-2col" style="margin-bottom:1.25rem;" id="row-cally-hanwu">
+      <!-- CALLY -->
+      <div class="sub-fp" id="sub-cally">
+        <div class="sub-fp-top" style="background:linear-gradient(90deg,#06b6d4,#34d399);"></div>
+        <div class="sub-fp-body">
+          <div class="sub-badge" style="background:rgba(16,185,129,0.08);color:#059669;">AI Hunter Platform</div>
+          <div class="sub-year">Base · 2026</div>
+          <div class="sub-name">Cally</div>
+          <div class="sub-tl" style="color:#059669;">Deploy Your Hunters · Dominate The Wilderness</div>
+          <p class="sub-desc">Hired as contract developer — AI-powered crypto hunter platform. Deploy specialized agents (Hunters) with unique skills, powered by 14 ML models and Bankr LLM as cognitive layer.</p>
+          <ul class="sub-hl">
+            <li><span class="sub-dot" style="background:#10b981;"></span>8 Hunter classes: Striker (Trading), Scout (Alpha Calling), Sniper (Liquidity), Tracker (Wallet Stalker), Pathfinder (Narrative), Commander (Portfolio), Scavenger (Arbitrage), Watcher (Sentinel)</li>
+            <li><span class="sub-dot" style="background:#10b981;"></span>14 ML models via ONNX Runtime: Wallet DNA, Smart Money tracking, Narrative sensing, Liquidity detection, Sentiment + RL</li>
+            <li><span class="sub-dot" style="background:#10b981;"></span>Turborepo monorepo: Next.js 15 + Fastify API · x402 per-request monetization · Bankr LLM</li>
+          </ul>
+          <div class="sub-stack">
+            <span class="sub-tag" style="background:rgba(16,185,129,0.07);color:#059669;">Next.js 15</span>
+            <span class="sub-tag" style="background:rgba(16,185,129,0.07);color:#059669;">Turborepo</span>
+            <span class="sub-tag" style="background:rgba(16,185,129,0.07);color:#059669;">ONNX Runtime</span>
+            <span class="sub-tag" style="background:rgba(16,185,129,0.07);color:#059669;">Bankr LLM</span>
+            <span class="sub-tag" style="background:rgba(16,185,129,0.07);color:#059669;">x402</span>
+            <span class="sub-tag" style="background:rgba(16,185,129,0.07);color:#059669;">Solidity</span>
+          </div>
+          <!-- Cally Live Preview -->
+          <div class="dmk dmk-sm" style="margin-top:0.85rem;">
+            <div class="mk-bar"><span class="mkd ad-r"></span><span class="mkd ad-y"></span><span class="mkd ad-g"></span><span class="mk-title">Cally · Live Preview</span><span class="dpill dpill-g" style="font-size:0.45rem;">● 8,004 Deployed</span></div>
+            <div style="overflow:hidden;max-height:210px;"><img src="./screenshots/live-cally.png" style="width:100%;display:block;object-fit:cover;object-position:top;" alt="Cally"/></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HANWU-AGI -->
+      <div class="sub-fp">
+        <div class="sub-fp-top" style="background:linear-gradient(90deg,#334155,#64748b);"></div>
+        <div class="sub-fp-body">
+          <div class="sub-badge" style="background:rgba(100,116,139,0.1);color:#475569;">Autonomous Signal AGI</div>
+          <div class="sub-year">Base · 2026</div>
+          <div class="sub-name">Hanwu-AGI</div>
+          <div class="sub-tl" style="color:#64748b;">Autonomous Signal Generation &amp; Market Analysis</div>
+          <p class="sub-desc">Multi-agent AI system that autonomously generates buy/sell/hold signals for crypto tokens. Real-time signal feed with confidence scoring, manual token analysis mode, and 7 active autonomous agents.</p>
+          <ul class="sub-hl">
+            <li><span class="sub-dot" style="background:#64748b;"></span>7 active autonomous agents · 73.5% win rate · 124 signals/day · +42.8% avg return</li>
+            <li><span class="sub-dot" style="background:#64748b;"></span>Real-time signal feed: BUY/HOLD/SELL with confidence % per token (AGENT, BDOG, DEGEN, CLNK, ABOT)</li>
+            <li><span class="sub-dot" style="background:#64748b;"></span>Manual token analysis: input any CA → AI returns structured verdict with prediction</li>
+          </ul>
+          <div class="sub-stack">
+            <span class="sub-tag" style="background:rgba(100,116,139,0.07);color:#475569;">Next.js 15</span>
+            <span class="sub-tag" style="background:rgba(100,116,139,0.07);color:#475569;">React 19</span>
+            <span class="sub-tag" style="background:rgba(100,116,139,0.07);color:#475569;">Framer Motion</span>
+            <span class="sub-tag" style="background:rgba(100,116,139,0.07);color:#475569;">Recharts</span>
+            <span class="sub-tag" style="background:rgba(100,116,139,0.07);color:#475569;">Multi-Agent LLM</span>
+          </div>
+          <!-- Hanwu-AGI Live Preview -->
+          <div class="dmk dmk-sm" style="margin-top:0.85rem;">
+            <div class="mk-bar"><span class="mkd ad-r"></span><span class="mkd ad-y"></span><span class="mkd ad-g"></span><span class="mk-title">Hanwu-AGI · Live Preview</span><span class="dpill dpill-g" style="font-size:0.45rem;">● 7 agents live</span></div>
+            <div style="overflow:hidden;max-height:210px;"><img src="./screenshots/live-hanwu-agi.png" style="width:100%;display:block;object-fit:cover;object-position:top;" alt="Hanwu-AGI"/></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── ClankMax + Rexcon NFT ── -->
+    <div class="proj-2col" style="margin-bottom:1.25rem;" id="row-clankmax-rexcon">
+      <!-- CLANKMAX -->
+      <div class="sub-fp">
+        <div class="sub-fp-top" style="background:linear-gradient(90deg,#7c3aed,#a855f7);"></div>
+        <div class="sub-fp-body">
+          <div class="sub-badge" style="background:rgba(124,58,237,0.08);color:#6d28d9;">Token Launch Platform</div>
+          <div class="sub-year">Base · 2026</div>
+          <div class="sub-name">ClankMax</div>
+          <div class="sub-tl" style="color:#7c3aed;">Deploy Your Token in Minutes</div>
+          <p class="sub-desc">Token deployment platform on Base blockchain. Fill a form → ClankMax handles contract deploy, automatic liquidity pool setup via Clanker SDK, and reward distribution — owner automatically receives 40% of pool rewards.</p>
+          <ul class="sub-hl">
+            <li><span class="sub-dot" style="background:#7c3aed;"></span>One-form token deploy: name, symbol, description, image → live on Base with LP</li>
+            <li><span class="sub-dot" style="background:#7c3aed;"></span>Clanker SDK v4 backend: auto LP creation + owner receives 40% of pool rewards</li>
+            <li><span class="sub-dot" style="background:#7c3aed;"></span>Separate auto-deploy script: 100 tokens at once with randomised names, symbols, and pool config</li>
+          </ul>
+          <div class="sub-stack">
+            <span class="sub-tag" style="background:rgba(124,58,237,0.07);color:#6d28d9;">React 18</span>
+            <span class="sub-tag" style="background:rgba(124,58,237,0.07);color:#6d28d9;">Vite</span>
+            <span class="sub-tag" style="background:rgba(124,58,237,0.07);color:#6d28d9;">wagmi + RainbowKit</span>
+            <span class="sub-tag" style="background:rgba(124,58,237,0.07);color:#6d28d9;">clanker-sdk v4</span>
+            <span class="sub-tag" style="background:rgba(124,58,237,0.07);color:#6d28d9;">TypeScript</span>
+          </div>
+          <!-- ClankMax Live Preview -->
+          <div class="dmk dmk-sm" style="margin-top:0.85rem;">
+            <div class="mk-bar"><span class="mkd ad-r"></span><span class="mkd ad-y"></span><span class="mkd ad-g"></span><span class="mk-title">ClankMax · Live Preview</span><span class="mk-tag mk-base" style="font-size:0.47rem;">⬟ Base</span></div>
+            <div style="overflow:hidden;max-height:210px;"><img src="./screenshots/live-clankmax.png" style="width:100%;display:block;object-fit:cover;object-position:top;" alt="ClankMax"/></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- REXCON NFT -->
+      <div class="sub-fp" id="sub-rexcon">
+        <div class="sub-fp-top" style="background:linear-gradient(90deg,#8b5cf6,#a855f7);"></div>
+        <div class="sub-fp-body">
+          <div class="sub-badge" style="background:rgba(139,92,246,0.08);color:#7c3aed;">Generative NFT Collection</div>
+          <div class="sub-year">Base · 2026</div>
+          <div class="sub-name">Rexcon NFT</div>
+          <div class="sub-tl" style="color:#7c3aed;">7,777 NFTs — Each With Its Own Onchain Wallet</div>
+          <p class="sub-desc">Generative NFT collection with EIP-6551 Token Bound Accounts — each NFT owns its own onchain wallet. 6 traits × 15 variations, Wraplet holder-gated mint.</p>
+          <ul class="sub-hl">
+            <li><span class="sub-dot" style="background:#8b5cf6;"></span>EIP-6551 TBA: every Rexcon NFT holds a live onchain wallet with ETH balance</li>
+            <li><span class="sub-dot" style="background:#8b5cf6;"></span>6 traits × 15 variations = 11.3M unique combinations · 5 rarity tiers (Common → Legendary)</li>
+            <li><span class="sub-dot" style="background:#8b5cf6;"></span>Wraplet holder-gated mint · whitelist auto-sync · Farcaster integration</li>
+          </ul>
+          <div class="sub-stack">
+            <span class="sub-tag" style="background:rgba(139,92,246,0.07);color:#7c3aed;">Next.js 14</span>
+            <span class="sub-tag" style="background:rgba(139,92,246,0.07);color:#7c3aed;">Solidity</span>
+            <span class="sub-tag" style="background:rgba(139,92,246,0.07);color:#7c3aed;">Hardhat</span>
+            <span class="sub-tag" style="background:rgba(139,92,246,0.07);color:#7c3aed;">EIP-6551</span>
+            <span class="sub-tag" style="background:rgba(139,92,246,0.07);color:#7c3aed;">RainbowKit</span>
+          </div>
+          <!-- Rexcon Live Preview -->
+          <div class="dmk dmk-sm" style="margin-top:0.85rem;">
+            <div class="mk-bar"><span class="mkd ad-r"></span><span class="mkd ad-y"></span><span class="mkd ad-g"></span><span class="mk-tag mk-base" style="font-size:0.47rem;">⬟ Base</span><span class="mk-title">Rexcon · Live Preview</span></div>
+            <div style="overflow:hidden;max-height:210px;"><img src="./screenshots/live-rexcon.png" style="width:100%;display:block;object-fit:cover;object-position:top;" alt="Rexcon NFT"/></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── con+ + IRONCLAD ── -->
+    <div class="proj-2col" style="margin-bottom:1.25rem;" id="row-conplus-ironclad">
+      <!-- CON+ -->
+      <div class="sub-fp" id="sub-conplus">
+        <div class="sub-fp-top" style="background:linear-gradient(90deg,#f59e0b,#eab308);"></div>
+        <div class="sub-fp-body">
+          <div class="sub-badge" style="background:rgba(245,158,11,0.08);color:#b45309;">Token Risk Intelligence</div>
+          <div class="sub-year">Base · 2026</div>
+          <div class="sub-name">con+</div>
+          <div class="sub-tl" style="color:#b45309;">XGBoost + LightGBM Risk Engine</div>
+          <p class="sub-desc">Token risk intelligence platform on Base. ML ensemble trained on 41,424 pairs scores any token pair in ~3s — returns risk tier, AI narrative, and live feed.</p>
+          <ul class="sub-hl">
+            <li><span class="sub-dot" style="background:#f59e0b;"></span>66-feature ML pipeline: XGBoost + LightGBM, isotonic-calibrated → CRITICAL / HIGH / ALERT / WATCH / SAFE</li>
+            <li><span class="sub-dot" style="background:#f59e0b;"></span>Data: DexScreener + BaseScan + Alchemy RPC — liquidity, reserves, token age, deployer history</li>
+            <li><span class="sub-dot" style="background:#f59e0b;"></span>Gemini-generated AI narrative per score · REST API · live token risk feed updated every block</li>
+          </ul>
+          <div class="sub-stack">
+            <span class="sub-tag" style="background:rgba(245,158,11,0.07);color:#b45309;">Next.js 14</span>
+            <span class="sub-tag" style="background:rgba(245,158,11,0.07);color:#b45309;">Python</span>
+            <span class="sub-tag" style="background:rgba(245,158,11,0.07);color:#b45309;">FastAPI</span>
+            <span class="sub-tag" style="background:rgba(245,158,11,0.07);color:#b45309;">XGBoost</span>
+            <span class="sub-tag" style="background:rgba(245,158,11,0.07);color:#b45309;">LightGBM</span>
+          </div>
+          <!-- con+ Live Preview -->
+          <div class="dmk dmk-sm" style="margin-top:0.85rem;">
+            <div class="mk-bar"><span class="mkd ad-r"></span><span class="mkd ad-y"></span><span class="mkd ad-g"></span><span class="mk-tag mk-base" style="font-size:0.47rem;">⬟ Base</span><span class="mk-title">con+ · Live Preview</span></div>
+            <div style="overflow:hidden;max-height:210px;"><img src="./screenshots/live-conplus.png" style="width:100%;display:block;object-fit:cover;object-position:top;" alt="con+"/></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- IRONCLAD -->
+      <div class="sub-fp" id="sub-ironclad">
+        <div class="sub-fp-top" style="background:linear-gradient(90deg,#06b6d4,#0891b2);"></div>
+        <div class="sub-fp-body">
+          <div class="sub-badge" style="background:rgba(6,182,212,0.08);color:#0e7490;">Autonomous Security Agent</div>
+          <div class="sub-year">Base · 2026</div>
+          <div class="sub-name">IRONCLAD</div>
+          <div class="sub-tl" style="color:#0e7490;">Trust Is A Protocol — Every Tx Scanned</div>
+          <p class="sub-desc">Autonomous security layer for x402 AI agent payments. Claude Opus 4.6 via Bankr LLM Gateway reasons over on-chain signals to SAFE / WARN / BLOCK every agent transaction before settlement.</p>
+          <ul class="sub-hl">
+            <li><span class="sub-dot" style="background:#06b6d4;"></span>5 sub-agents: Transaction Scanner, Identity Verifier, Threat Detector, Alert &amp; Response, Forensics — fork-simulates every payment in &lt;200ms</li>
+            <li><span class="sub-dot" style="background:#06b6d4;"></span>Claude Opus 4.6 via Bankr LLM Gateway — AI-reasoned verdict with confidence score and human-readable explanation</li>
+            <li><span class="sub-dot" style="background:#06b6d4;"></span>Token: $ICLAD · XMTP real-time alerts · auto-revoke on CRITICAL · ERC-8004 agent identity</li>
+          </ul>
+          <div class="sub-stack">
+            <span class="sub-tag" style="background:rgba(6,182,212,0.07);color:#0e7490;">TypeScript</span>
+            <span class="sub-tag" style="background:rgba(6,182,212,0.07);color:#0e7490;">Bun</span>
+            <span class="sub-tag" style="background:rgba(6,182,212,0.07);color:#0e7490;">x402</span>
+            <span class="sub-tag" style="background:rgba(6,182,212,0.07);color:#0e7490;">XMTP</span>
+            <span class="sub-tag" style="background:rgba(6,182,212,0.07);color:#0e7490;">Bankr</span>
+          </div>
+          <!-- IRONCLAD Live Preview -->
+          <div class="dmk dmk-sm" style="margin-top:0.85rem;">
+            <div class="mk-bar"><span class="mkd ad-r"></span><span class="mkd ad-y"></span><span class="mkd ad-g"></span><span class="mk-tag mk-base" style="font-size:0.47rem;">⬟ Base</span><span class="mk-title">IRONCLAD · Live Preview</span></div>
+            <div style="overflow:hidden;max-height:210px;"><img src="./screenshots/live-ironclad.png" style="width:100%;display:block;object-fit:cover;object-position:top;" alt="IRONCLAD"/></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Boostr (closing wide card) ── -->
+    <div class="sub-fp sub-fp-wide" id="sub-boostr" style="margin-bottom:1.25rem;">
+      <div class="sub-fp-top" style="background:linear-gradient(90deg,#f472b6,#ec4899);"></div>
+      <div class="sub-fp-body">
+        <div>
+          <div class="sub-badge" style="background:rgba(244,114,182,0.08);color:#be185d;">Farcaster Engagement MiniApp</div>
+          <div class="sub-year">Farcaster / Base · 2025</div>
+          <div class="sub-name">Boostr</div>
+          <div class="sub-tl" style="color:#be185d;">Cast. Earn. Climb. Claim.</div>
+          <p class="sub-desc">Farcaster MiniApp — engagement-to-earn. Cast on Farcaster, earn points, climb the leaderboard, and convert points to tokens through time-locked vaults.</p>
+          <ul class="sub-hl">
+            <li><span class="sub-dot" style="background:#f472b6;"></span>Farcaster SDK mini-app — reads casts, user identity, and social graph · frame-ready</li>
+            <li><span class="sub-dot" style="background:#f472b6;"></span>Points → leaderboard → vault unlock → token conversion pipeline</li>
+            <li><span class="sub-dot" style="background:#f472b6;"></span>RainbowKit + Wagmi wallet integration · Base chain token rewards</li>
+          </ul>
+          <div class="sub-stack">
+            <span class="sub-tag" style="background:rgba(244,114,182,0.07);color:#be185d;">React</span>
+            <span class="sub-tag" style="background:rgba(244,114,182,0.07);color:#be185d;">Vite</span>
+            <span class="sub-tag" style="background:rgba(244,114,182,0.07);color:#be185d;">Farcaster SDK</span>
+            <span class="sub-tag" style="background:rgba(244,114,182,0.07);color:#be185d;">RainbowKit</span>
+            <span class="sub-tag" style="background:rgba(244,114,182,0.07);color:#be185d;">Wagmi</span>
+          </div>
+        </div>
+        <div>
+          <!-- Boostr Live Preview -->
+          <div class="dmk dmk-sm">
+            <div class="mk-bar"><span class="mkd ad-r"></span><span class="mkd ad-y"></span><span class="mkd ad-g"></span><span class="mk-tag" style="background:rgba(139,92,246,0.1);border:1px solid rgba(139,92,246,0.2);color:#7c3aed;font-size:0.47rem;">⬡ Farcaster</span><span class="mk-title">Boostr · Live Preview</span></div>
+            <div style="overflow:hidden;max-height:230px;"><img src="./screenshots/live-boostr.png" style="width:100%;display:block;object-fit:cover;object-position:top;" alt="Boostr"/></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Additional Projects (with full mockups) ── -->
+    <div style="margin-top:2.5rem;">
+      <div style="font-family:'Outfit',sans-serif;font-size:0.7rem;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted-fg);margin-bottom:1rem;">Additional Projects</div>
+      <div class="proj-2col-eq" id="add-grid">
+        <!-- Irys Arcade -->
+        <div class="pc" style="box-shadow:4px 4px 0px var(--amber);">
+          <div class="pc-meta"><span class="pc-net pc-net-i">Irys / Arweave</span><span class="pc-yr">2025</span></div>
+          <div class="pc-nm">Irys Arcade</div>
+          <p class="pc-dc">Browser arcade games permanently deployed to Irys (Arweave-compatible) decentralized storage. Pay 0.02 ETH per session — scores stored on-chain forever.</p>
+          <ul class="pc-bl">
+            <li>6 browser games (Snake, and more) deployed to Irys</li>
+            <li>Pay-to-play: 0.02 ETH per session via Irys SDK</li>
+            <li>Leaderboard permanently stored on Arweave — immutable</li>
+          </ul>
+          <div class="pc-stk"><span class="pc-t">Irys SDK</span><span class="pc-t">ethers.js v6</span><span class="pc-t">JavaScript</span></div>
+          <!-- Irys Arcade mockup - based on actual irys-arcade-data.json -->
+          <div class="dmk dmk-sm" style="margin-top:0.5rem;">
+            <div class="mk-bar"><span class="mkd ad-r"></span><span class="mkd ad-y"></span><span class="mkd ad-g"></span><span class="mk-tag mk-irys">Irys</span><span class="mk-title">Irys Arcade — Snake</span></div>
+            <div class="mk-body" style="gap:0.18rem;">
+              <!-- Snake grid ASCII -->
+              <div style="background:rgba(255,255,255,0.015);border:1px solid rgba(249,115,22,0.15);border-radius:5px;padding:0.3rem 0.4rem;font-family:'Courier New',monospace;font-size:0.52rem;line-height:1.4;color:#334155;letter-spacing:0.05em;">
+                <div>· · · · · · · · · ·</div>
+                <div>· · · <span style="color:#10b981;font-weight:700;">█ █ █</span> · · · ·</div>
+                <div>· · · · · · <span style="color:#10b981;font-weight:700;">█</span> · · ·</div>
+                <div>· · <span style="color:#f97316;font-weight:700;">◆</span> · · · <span style="color:#10b981;font-weight:700;">█</span> · · ·</div>
+              </div>
+              <div style="border-top:1px solid rgba(255,255,255,0.04);padding-top:0.2rem;">
+                <div style="font-size:0.47rem;font-weight:700;color:#334155;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.2rem;font-family:'Outfit',sans-serif;">Leaderboard · Arweave</div>
+                <div class="drow"><span class="dt" style="font-size:0.55rem;">#1 · 0xFF4a...e99e</span><span class="dpill dpill-g" style="font-size:0.47rem;">Score: 7</span></div>
+                <div class="drow" style="margin-top:0.12rem;"><span class="dt" style="font-size:0.53rem;">Pay: 0.02 ETH · stored on Arweave ∞</span><span class="dpill dpill-o" style="font-size:0.47rem;">Permanent</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Monad MCP Server -->
+        <div class="pc" style="box-shadow:4px 4px 0px var(--violet);">
+          <div class="pc-meta"><span class="pc-net pc-net-m">Monad Testnet</span><span class="pc-yr">2025</span></div>
+          <div class="pc-nm">Monad MCP Server</div>
+          <p class="pc-dc">Model Context Protocol server — AI agents can query balances, swap tokens, and submit transactions on Monad testnet directly via natural language.</p>
+          <ul class="pc-bl">
+            <li>MCP tools: <code style="font-size:0.68rem;background:var(--muted);padding:0.05rem 0.2rem;border-radius:3px;">get_balance</code>, <code style="font-size:0.68rem;background:var(--muted);padding:0.05rem 0.2rem;border-radius:3px;">swap_tokens</code>, <code style="font-size:0.68rem;background:var(--muted);padding:0.05rem 0.2rem;border-radius:3px;">get_token_info</code></li>
+            <li>Tokens: MON, WMON, USDT, CHOG via Monad DEX router</li>
+            <li>MCP SDK + viem + ethers.js — stdio transport</li>
+          </ul>
+          <div class="pc-stk"><span class="pc-t">@modelcontextprotocol/sdk</span><span class="pc-t">viem</span><span class="pc-t">ethers.js v6</span><span class="pc-t">Zod</span></div>
+          <!-- MCP Server mockup - accurate to server.js -->
+          <div class="dmk dmk-sm" style="margin-top:0.5rem;">
+            <div class="mk-bar"><span class="mkd ad-r"></span><span class="mkd ad-y"></span><span class="mkd ad-g"></span><span class="mk-tag mk-mon">Monad</span><span class="mk-title">MCP Server · stdio</span></div>
+            <div class="mk-body" style="gap:0.18rem;">
+              <!-- AI → MCP tool call -->
+              <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:0 6px 6px 6px;padding:0.2rem 0.4rem;width:fit-content;">
+                <span class="dt hi" style="font-size:0.56rem;">🤖 swap 0.1 MON → USDT</span>
+              </div>
+              <div class="dt" style="font-size:0.55rem;padding-left:0.3rem;"><span style="color:#836ef9;font-weight:700;">MCP</span> → calling tool: <span class="dt acc">swap_tokens</span></div>
+              <div class="dt" style="font-size:0.55rem;padding-left:0.3rem;">→ router: 0xCa810D...c89 · WMON path</div>
+              <div class="dt ok" style="font-size:0.55rem;padding-left:0.3rem;font-weight:700;">✅ Tx submitted on Monad testnet</div>
+              <div style="border-top:1px solid rgba(255,255,255,0.04);padding-top:0.18rem;">
+                <div style="display:flex;gap:0.2rem;flex-wrap:wrap;">
+                  <span class="dpill dpill-v" style="font-size:0.47rem;">get_balance</span>
+                  <span class="dpill dpill-cy" style="font-size:0.47rem;">swap_tokens</span>
+                  <span class="dpill" style="font-size:0.47rem;background:rgba(131,110,249,0.1);border:1px solid rgba(131,110,249,0.22);color:#836ef9;">get_token_info</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ EXPERIENCE + EDUCATION ═══════════ -->
+<hr class="pg-divider"/>
+<div class="sec" id="experience">
+  <div class="sec-inner">
+    <div class="sec-eyebrow">📋 Background</div>
+    <h2 class="sec-h">Experience &amp; <span class="av sq">Education</span></h2>
+    <p class="sec-sub">2+ years of freelance and contract Web3 development, shipped to mainnet.</p>
+    <div class="exp-grid">
+      <div class="exp-card" id="exp-card">
+        <div class="exp-top-bar" style="background:linear-gradient(90deg,var(--violet),var(--cyan));"></div>
+        <div class="exp-role">Freelance / Contract Web3 Developer</div>
+        <div class="exp-org">Self-Employed — Remote</div>
+        <div class="exp-period"><span class="dot-live"></span>Jan 2024 – Present</div>
+        <ul class="exp-bl">
+          <li>Engaged by multiple Web3 clients to <strong>contribute to 6+ production applications deployed to mainnet</strong> — working across smart contract development, backend APIs, and frontend integration</li>
+          <li>Contributed to AI × blockchain platforms combining Solidity, TypeScript/Python backends, multi-LLM gateways, and ONNX ML inference — hands-on with <strong>x402, EIP-6551, XMTP, and Uniswap V4</strong></li>
+          <li>Delivered Web3 tools handling <strong>real on-chain value</strong> — token risk scoring, NFT minting with EIP-6551 TBAs, and onchain AI signal systems</li>
+          <li>Worked across <strong>8+ blockchain networks</strong>: Ethereum, Base, Optimism, Arbitrum, Blast, Monad, Solana, Irys</li>
+          <li>Fast learner in remote async environments — picked up new protocols and SDKs quickly to meet client delivery timelines</li>
+        </ul>
+      </div>
+      <div class="edu-card" id="edu-card">
+        <div style="font-size:1.8rem;margin-bottom:0.75rem;">🎓</div>
+        <div style="font-family:'Outfit',sans-serif;font-size:1.15rem;font-weight:900;color:var(--fg);margin-bottom:0.25rem;">D4 Applied Software Engineering</div>
+        <div style="font-size:0.875rem;font-weight:700;color:var(--amber);margin-bottom:0.25rem;">Politeknik Negeri Padang</div>
+        <div style="font-size:0.78rem;color:var(--muted-fg);margin-bottom:1rem;">Department of Information Technology</div>
+        <div style="font-size:0.78rem;color:var(--muted-fg);font-weight:600;">Graduated 2025</div>
+        <div style="margin-top:1.25rem;padding-top:1.25rem;border-top:2px solid var(--border);">
+          <div style="font-family:'Outfit',sans-serif;font-size:0.7rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted-fg);margin-bottom:0.65rem;">Core Focus Areas</div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+            <span style="background:var(--muted);border:1.5px solid var(--border-d);color:var(--fg);font-size:0.72rem;font-weight:500;padding:0.2rem 0.65rem;border-radius:9999px;">Software Engineering</span>
+            <span style="background:var(--muted);border:1.5px solid var(--border-d);color:var(--fg);font-size:0.72rem;font-weight:500;padding:0.2rem 0.65rem;border-radius:9999px;">Web Development</span>
+            <span style="background:var(--muted);border:1.5px solid var(--border-d);color:var(--fg);font-size:0.72rem;font-weight:500;padding:0.2rem 0.65rem;border-radius:9999px;">Database Systems</span>
+            <span style="background:var(--muted);border:1.5px solid var(--border-d);color:var(--fg);font-size:0.72rem;font-weight:500;padding:0.2rem 0.65rem;border-radius:9999px;">Networking</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ CTA ═══════════ -->
+<div class="cta-sec" id="contact">
+  <div class="cd cd1"></div><div class="cd cd2"></div><div class="cd cd3"></div><div class="cd cd4"></div><div class="cd cd5"></div>
+  <div class="cta-in" id="cta-in">
+    <div class="cta-ey">✦ Let's Work Together</div>
+    <h2 class="cta-h">Ready to <span class="cv">Build</span><br/>Something <span class="ca">Onchain?</span></h2>
+    <p class="cta-sub">Open to full-time, part-time, or freelance Web3 positions. Available immediately — remote worldwide.</p>
+    <div class="cta-btns">
+      <a href="mailto:miajere15@gmail.com" class="btn-candy">Email Me <span class="btn-candy-arrow">→</span></a>
+      <a href="https://x.com/jeremia069" target="_blank" class="btn-ghost">𝕏 &nbsp;@jeremia069</a>
+      <a href="https://www.linkedin.com/in/jeremia-toga-barita-tua-silaban-943284349/" target="_blank" class="btn-ghost">in &nbsp;LinkedIn</a>
+    </div>
+  </div>
+</div>
+
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+/* Nav scroll */
+ScrollTrigger.create({start:'top -80',onUpdate:(s)=>{document.getElementById('nav').classList.toggle('scrolled',s.progress>0)}});
+
+/* Hero entrance */
+const tl=gsap.timeline({defaults:{ease:'power3.out'}});
+tl.to('#hero-h1',{opacity:1,duration:0.8},0.35).from('#hero-h1',{y:44,duration:0.8},0.35)
+  .to('#hero-desc',{opacity:1,duration:0.7},0.55).from('#hero-desc',{y:24,duration:0.7},0.55)
+  .to('#hero-acts',{opacity:1,duration:0.6},0.7).from('#hero-acts',{y:18,duration:0.6},0.7)
+  .to('#hero-stats',{opacity:1,duration:0.7},0.85).from('#hero-stats',{y:28,duration:0.7},0.85);
+
+/* Geometric shape mousemove parallax */
+const shapes=document.querySelectorAll('.hd');
+document.addEventListener('mousemove',(e)=>{
+  const cx=window.innerWidth/2,cy=window.innerHeight/2;
+  const dx=(e.clientX-cx)/cx,dy=(e.clientY-cy)/cy;
+  shapes.forEach(s=>{
+    const sp=parseFloat(s.dataset.speed||0.05);
+    gsap.to(s,{x:dx*sp*60,y:dy*sp*60,duration:1.5,ease:'power1.out'});
+  });
+});
+/* Idle float */
+shapes.forEach((s,i)=>{
+  gsap.to(s,{y:`+=${8+i*3}`,rotation:`+=${i%2===0?4:-4}`,duration:2.5+i*0.4,yoyo:true,repeat:-1,ease:'sine.inOut',delay:i*0.3});
+});
+
+/* Stat counters */
+function countUp(el,end,sfx=''){
+  gsap.fromTo(el,{textContent:0},{textContent:end,duration:1.8,ease:'power2.out',snap:{textContent:1},
+    onUpdate:function(){el.textContent=Math.round(parseFloat(el.textContent))+sfx;}});
+}
+ScrollTrigger.create({trigger:'#hero-stats',start:'top 90%',once:true,onEnter:()=>{
+  document.querySelectorAll('[data-count]').forEach(el=>countUp(el,parseInt(el.dataset.count),'+'));
+  countUp(document.getElementById('stat-yr'),2,'+');
+}});
+
+/* Skills stagger */
+gsap.fromTo('#skill-grid .sc',{opacity:0,y:40,scale:0.95},{opacity:1,y:0,scale:1,duration:0.6,stagger:0.1,ease:'back.out(1.4)',scrollTrigger:{trigger:'#skill-grid',start:'top 80%',once:true}});
+gsap.fromTo('#chain-strip .chain-pill',{opacity:0,x:-20},{opacity:1,x:0,duration:0.4,stagger:0.06,ease:'power2.out',scrollTrigger:{trigger:'#chain-strip',start:'top 90%',once:true}});
+
+/* MachinaFi */
+gsap.to('#fp-machinafi',{opacity:1,duration:0.8,ease:'power3.out',scrollTrigger:{trigger:'#fp-machinafi',start:'top 85%',once:true}});
+gsap.from('#fp-machinafi',{y:50,scrollTrigger:{trigger:'#fp-machinafi',start:'top 85%',once:true}});
+
+/* 3-col */
+gsap.fromTo('#add-grid .pc',{opacity:0,y:40},{opacity:1,y:0,duration:0.65,stagger:0.12,ease:'back.out(1.2)',scrollTrigger:{trigger:'#add-grid',start:'top 85%',once:true}});
+
+/* Cally + Hanwu-AGI */
+document.querySelectorAll('#row-cally-hanwu .sub-fp').forEach((el,i)=>{
+  gsap.to(el,{opacity:1,duration:0.7,delay:i*0.15,ease:'power3.out',scrollTrigger:{trigger:'#row-cally-hanwu',start:'top 85%',once:true}});
+  gsap.from(el,{y:40,delay:i*0.15,scrollTrigger:{trigger:'#row-cally-hanwu',start:'top 85%',once:true}});
+});
+/* ClankMax + Rexcon */
+document.querySelectorAll('#row-clankmax-rexcon .sub-fp').forEach((el,i)=>{
+  gsap.to(el,{opacity:1,duration:0.7,delay:i*0.15,ease:'power3.out',scrollTrigger:{trigger:'#row-clankmax-rexcon',start:'top 85%',once:true}});
+  gsap.from(el,{y:40,delay:i*0.15,scrollTrigger:{trigger:'#row-clankmax-rexcon',start:'top 85%',once:true}});
+});
+/* con+ + IRONCLAD */
+document.querySelectorAll('#row-conplus-ironclad .sub-fp').forEach((el,i)=>{
+  gsap.to(el,{opacity:1,duration:0.7,delay:i*0.15,ease:'power3.out',scrollTrigger:{trigger:'#row-conplus-ironclad',start:'top 85%',once:true}});
+  gsap.from(el,{y:40,delay:i*0.15,scrollTrigger:{trigger:'#row-conplus-ironclad',start:'top 85%',once:true}});
+});
+/* Boostr (closing wide card) */
+gsap.to('#sub-boostr',{opacity:1,duration:0.7,ease:'power3.out',scrollTrigger:{trigger:'#sub-boostr',start:'top 85%',once:true}});
+gsap.from('#sub-boostr',{y:40,scrollTrigger:{trigger:'#sub-boostr',start:'top 85%',once:true}});
+/* Additional grid */
+gsap.fromTo('#add-grid .pc',{opacity:0,y:35},{opacity:1,y:0,duration:0.6,stagger:0.12,ease:'back.out(1.2)',scrollTrigger:{trigger:'#add-grid',start:'top 85%',once:true}});
+
+/* Experience / Education */
+gsap.to('#exp-card',{opacity:1,duration:0.7,ease:'power3.out',scrollTrigger:{trigger:'#exp-card',start:'top 85%',once:true}});
+gsap.from('#exp-card',{x:-40,scrollTrigger:{trigger:'#exp-card',start:'top 85%',once:true}});
+gsap.to('#edu-card',{opacity:1,duration:0.7,delay:0.15,ease:'power3.out',scrollTrigger:{trigger:'#edu-card',start:'top 85%',once:true}});
+gsap.from('#edu-card',{x:40,delay:0.15,scrollTrigger:{trigger:'#edu-card',start:'top 85%',once:true}});
+
+/* CTA */
+gsap.fromTo('#cta-in',{opacity:0,y:50,scale:0.97},{opacity:1,y:0,scale:1,duration:0.8,ease:'back.out(1.4)',scrollTrigger:{trigger:'#cta-in',start:'top 80%',once:true}});
+document.querySelectorAll('.cd').forEach((d,i)=>{
+  gsap.to(d,{y:`+=${12+i*4}`,rotation:`+=${i%2===0?6:-6}`,duration:3+i*0.5,yoyo:true,repeat:-1,ease:'sine.inOut',delay:i*0.4});
+});
+</script>
+</body>
+</html>
